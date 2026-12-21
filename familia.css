@@ -1,165 +1,52 @@
-/* =====================================================
-   FREE TO USE TEMPLATE
-   USER CUSTOMIZATION
-   Change the settings in this section only!
-===================================================== */
-
-.fam-template {
-
-    /* ---------------------------------
-       TEMPLATE DIMENSIONS
-    --------------------------------- */
-
-    --template-width: 680px;
-    --template-height: 520px;
-
-
-    /* ---------------------------------
-       BACKGROUND SETTINGS
-    --------------------------------- */
-
-    --background-color: #09080b;
-    --background-image: url("YOUR-IMAGE-URL");
-    --background-filter: grayscale(90%);
-    --background-position: center center;
-    --background-size: cover;
-
-
-    /* ---------------------------------
-       MAIN TEXT SETTINGS
-    --------------------------------- */
-
-    --text-color: #c5b5c9;
-    --text-font: Georgia, serif;
-    --text-size: 14px;
-    --text-spacing: 1px;
-    --text-line-height: 1.7;
-
-   /* ---------------------------------
-      TEMPLATE HEADER SETTINGS
-   --------------------------------- */
-
-   --header-text: "YOUR TITLE";
-   --header-font: Georgia, serif;
-   --header-size: 30px;
-   --header-color: #c5b5c9;
-   --header-spacing: 5px;
-   --header-alignment: center;
-   --header-border-color: #51415e;
-   --header-padding: 15px;
-
-   
-    /* ---------------------------------
-       TAB SETTINGS
-    --------------------------------- */
-
-    --tab-background: #17121d;
-    --tab-text: #c5b5c9;
-    --tab-font: Georgia, serif;
-    --tab-size: 12px;
-    --tab-spacing: 2px;
-
-    --tab-hover-background: #392744;
-    --tab-hover-text: #ffffff;
-
-    --tab-active-background: #392744;
-    --tab-active-text: #ffffff;
-
-    --tab-border: #51415e;
-    --tab-hover-border: #a58ab5;
-
-
-    /* ---------------------------------
-       TAB CONTENT SETTINGS
-    --------------------------------- */
-
-    --content-background: transparent;
-    --content-padding: 20px;
-    --content-font: Georgia, serif;
-    --content-size: 14px;
-    --content-color: #c5b5c9;
-
-
-    /* ---------------------------------
-       GRADIENT BORDER COLORS
-    --------------------------------- */
-
-    --border-color-1: #050505;
-    --border-color-2: #777777;
-    --border-color-3: #c0c0c0;
-    --border-color-4: #46566d;
-    --border-color-5: #171c26;
-    --border-color-6: #a6b3c5;
-
-    --border-thickness: 5px;
-    --border-speed: 8s;
-
-
-    /* ---------------------------------
-       ANIMATION SETTINGS
-    --------------------------------- */
-
-    --fade-speed: 0.5s;
-    --hover-speed: 0.4s;
-
-}
-
-
-/* =====================================================
-   TEMPLATE STRUCTURE
-   DO NOT EDIT BELOW UNLESS YOU KNOW CSS
-===================================================== */
-
-
 /* ---------------------------------
    MAIN TEMPLATE
 --------------------------------- */
 
 .fam-template {
-    width: var(--template-width);
-    height: var(--template-height);
+    width: 680px;
+    height: 520px;
     max-width: 100%;
     margin: 80px auto 30px;
     position: relative;
     isolation: isolate;
     box-sizing: border-box;
-    border: var(--border-thickness) solid transparent;
-    background: var(--background-color);
+    border: 5px solid transparent;
+    background: #09080b;
     background-clip: padding-box;
     overflow: visible;
 
-    color: var(--text-color);
-    font-family: var(--text-font);
-    font-size: var(--text-size);
-    letter-spacing: var(--text-spacing);
-    line-height: var(--text-line-height);
+    color: #c5b5c9;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    line-height: 1.7;
 }
-
 
 /* ---------------------------------
    MOVING GRADIENT BORDER
 --------------------------------- */
-
+    
 .fam-template::after {
     content: "";
     position: absolute;
-    inset: calc(var(--border-thickness) * -1);
+    inset: -5px;
     z-index: -1;
-    padding: var(--border-thickness);
+    padding: 5px;
 
     background: linear-gradient(
         135deg,
-        var(--border-color-1),
-        var(--border-color-2),
-        var(--border-color-3),
-        var(--border-color-4),
-        var(--border-color-5),
-        var(--border-color-6),
-        var(--border-color-1)
+        #050505,
+        #777777,
+        #c0c0c0,
+        #46566d,
+        #171c26,
+        #a6b3c5,
+        #293747,
+        #090909
     );
 
     background-size: 400% 400%;
-    animation: fam-border var(--border-speed) ease infinite;
+    animation: fam-border 8s ease infinite;
     pointer-events: none;
 }
 
@@ -177,7 +64,6 @@
     }
 }
 
-
 /* ---------------------------------
    BACKGROUND IMAGE
 --------------------------------- */
@@ -188,25 +74,14 @@
     inset: 0;
     z-index: -1;
 
-    background-image: var(--background-image);
-    background-position: var(--background-position);
-    background-size: var(--background-size);
+    background-image: url("");
+    background-position: center center;
+    background-size: cover;
     background-repeat: no-repeat;
     background-attachment: fixed;
 
-    filter: var(--background-filter);
+    filter: grayscale(90%);
     pointer-events: none;
-}
-
-
-/* ---------------------------------
-   MULTIPLE TABS CONTAINER
---------------------------------- */
-
-.fam-multi-tabs {
-    width: 100%;
-    position: relative;
-    box-sizing: border-box;
 }
 
 /* ---------------------------------
@@ -216,17 +91,27 @@
 .fam-header {
     width: 100%;
     box-sizing: border-box;
-    text-align: var(--header-alignment);
-    padding: var(--header-padding);
+    text-align: center;
+    padding: 15px;
     margin-bottom: 20px;
 
-    font-family: var(--header-font);
-    font-size: var(--header-size);
-    color: var(--header-color);
-    letter-spacing: var(--header-spacing);
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: #c5b5c9;
+    letter-spacing: 5px;
     text-transform: uppercase;
 
-    border-bottom: 1px solid var(--header-border-color);
+    border-bottom: 1px solid #51415e;
+}
+
+/* ---------------------------------
+   MULTIPLE TABS CONTAINER
+--------------------------------- */
+
+.fam-multi-tabs {
+    width: 100%;
+    position: relative;
+    box-sizing: border-box;
 }
 
 /* ---------------------------------
@@ -241,49 +126,45 @@
     flex-wrap: wrap;
 }
 
-
 /* ---------------------------------
    INDIVIDUAL TAB BUTTONS
 --------------------------------- */
 
 .fam-tab-btn {
-    background: var(--tab-background);
-    color: var(--tab-text);
-    border: 1px solid var(--tab-border);
+    background: #17121d;
+    color: #c5b5c9;
+    border: 1px solid #51415e;
 
     padding: 10px 18px;
 
-    font-family: var(--tab-font);
-    font-size: var(--tab-size);
-    letter-spacing: var(--tab-spacing);
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 2px;
     text-transform: uppercase;
 
     cursor: pointer;
-    transition: all var(--hover-speed) ease;
+    transition: all 0.4s ease;
 }
-
 
 /* ---------------------------------
    TAB HOVER EFFECT
 --------------------------------- */
 
 .fam-tab-btn:hover {
-    background: var(--tab-hover-background);
-    color: var(--tab-hover-text);
-    border-color: var(--tab-hover-border);
+    background: #392744;
+    color: #ffffff;
+    border-color: #a58ab5;
 }
-
 
 /* ---------------------------------
    ACTIVE TAB
 --------------------------------- */
 
 .fam-tab-btn.active {
-    background: var(--tab-active-background);
-    color: var(--tab-active-text);
-    border-color: var(--tab-hover-border);
+    background: #392744;
+    color: #ffffff;
+    border-color: #a58ab5;
 }
-
 
 /* ---------------------------------
    TAB CONTENT
@@ -291,19 +172,15 @@
 
 .fam-tab-content {
     display: none;
-
-    padding: var(--content-padding);
+    padding: 20px;
     box-sizing: border-box;
 
-    background: var(--content-background);
-    color: var(--content-color);
+    color: #c5b5c9;
+    font-family: Georgia, serif;
+    font-size: 14px;
 
-    font-family: var(--content-font);
-    font-size: var(--content-size);
-
-    animation: tabFade var(--fade-speed) ease;
+    animation: tabFade 0.5s ease;
 }
-
 
 /* ---------------------------------
    SHOW ACTIVE CONTENT
@@ -312,7 +189,6 @@
 .fam-tab-content.active {
     display: block;
 }
-
 
 /* ---------------------------------
    TAB FADE ANIMATION
