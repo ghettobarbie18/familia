@@ -7,55 +7,70 @@
 <title>Familia Template</title>
   
 <style>
-/* ---------------------------------
-   MAIN TEMPLATE
---------------------------------- */
+/* =========================================
+   FAM TEMPLATE
+   CSS-ONLY CLICKABLE TABS
+   ========================================= */
 
 .fam-template {
-    width: 680px;
-    height: 520px;
+    width: var(--template-width, 680px);
+    height: var(--template-height, 520px);
     max-width: 100%;
     margin: 80px auto 30px;
     position: relative;
     isolation: isolate;
     box-sizing: border-box;
-    border: 5px solid transparent;
+    border: var(--border-thickness, 5px) solid transparent;
+    background: var(--background-color, #09080b);
     background-clip: padding-box;
     overflow: visible;
-    background: var(--background-color, #09080b);
+
     color: var(--text-color, #c5b5c9);
     font-family: var(--text-font, Georgia, serif);
     font-size: var(--text-size, 14px);
-    letter-spacing: 1px;
-    line-height: 1.7;
+    letter-spacing: var(--text-spacing, 1px);
+    line-height: var(--text-line-height, 1.7);
 }
 
-/* ---------------------------------
-   MOVING GRADIENT BORDER
---------------------------------- */
-    
+/* BACKGROUND IMAGE */
+
+.fam-template::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: var(--background-image, none);
+    background-position: var(--background-position, center center);
+    background-size: var(--background-size, cover);
+    background-repeat: no-repeat;
+    background-attachment: var(--background-attachment, fixed);
+    filter: var(--background-filter, grayscale(90%));
+}
+
+/* ANIMATED GRADIENT BORDER */
+
 .fam-template::after {
     content: "";
     position: absolute;
     inset: -5px;
     z-index: -1;
-    padding: 5px;
+    pointer-events: none;
 
     background: linear-gradient(
         135deg,
-        #050505,
-        #777777,
-        #c0c0c0,
-        #46566d,
-        #171c26,
-        #a6b3c5,
-        #293747,
-        #090909
+        var(--border-color-1, #050505),
+        var(--border-color-2, #777777),
+        var(--border-color-3, #c0c0c0),
+        var(--border-color-4, #46566d),
+        var(--border-color-5, #171c26),
+        var(--border-color-6, #a6b3c5),
+        var(--border-color-1, #050505)
     );
 
     background-size: 400% 400%;
-    animation: fam-border 8s ease infinite;
-    pointer-events: none;
+    animation: fam-border var(--border-speed, 8s) ease infinite;
 }
 
 @keyframes fam-border {
@@ -72,49 +87,28 @@
     }
 }
 
-/* ---------------------------------
-   BACKGROUND IMAGE
---------------------------------- */
-
-.fam-template::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background-image: url("");
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-
-    filter: grayscale(90%);
-    pointer-events: none;
-}
-
-/* ---------------------------------
-   TEMPLATE HEADER
---------------------------------- */
+/* HEADER */
 
 .fam-header {
     width: 100%;
     box-sizing: border-box;
-    text-align: center;
-    padding: 15px;
-    margin-bottom: 20px;
+    text-align: var(--header-alignment, center);
+    padding: var(--header-padding, 15px);
+    margin-bottom: var(--header-margin, 20px);
 
     font-family: var(--header-font, Georgia, serif);
     font-size: var(--header-size, 30px);
     color: var(--header-color, #c5b5c9);
     letter-spacing: var(--header-spacing, 5px);
-
     text-transform: uppercase;
-    border-bottom: 1px solid var(--tab-border, #51415e);
+
+    border-bottom:
+        var(--header-border-size, 1px)
+        solid
+        var(--header-border-color, #51415e);
 }
-    
-/* ---------------------------------
-   MULTIPLE TABS CONTAINER
---------------------------------- */
+
+/* TAB WRAPPER */
 
 .fam-multi-tabs {
     width: 100%;
@@ -122,85 +116,108 @@
     box-sizing: border-box;
 }
 
-/* ---------------------------------
-   TAB BUTTON CONTAINER
---------------------------------- */
+/* HIDE RADIO INPUTS */
+
+.fam-tab-input {
+    display: none;
+}
+
+/* TAB BUTTON ALIGNMENT */
 
 .fam-tab-buttons {
     display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 15px;
+    justify-content: var(--tab-alignment, center);
+    align-items: center;
+    gap: var(--tab-gap, 8px);
+    margin-bottom: var(--tab-margin, 15px);
     flex-wrap: wrap;
 }
 
-/* ---------------------------------
-   INDIVIDUAL TAB BUTTONS
---------------------------------- */
+/* TAB BUTTONS */
 
 .fam-tab-btn {
-    background: #17121d;
-    color: #c5b5c9;
-    border: 1px solid #51415e;
+    display: inline-block;
+    box-sizing: border-box;
 
-    padding: 10px 18px;
+    background: var(--tab-background, #17121d);
+    color: var(--tab-text, #c5b5c9);
 
-    font-family: Georgia, serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    border:
+        var(--tab-border-size, 1px)
+        solid
+        var(--tab-border, #51415e);
+
+    padding: var(--tab-padding, 10px 18px);
+
+    font-family: var(--tab-font, Georgia, serif);
+    font-size: var(--tab-size, 12px);
+    letter-spacing: var(--tab-spacing, 2px);
+    text-transform: var(--tab-transform, uppercase);
 
     cursor: pointer;
-    transition: all 0.4s ease;
+    transition: all var(--hover-speed, 0.4s) ease;
 }
 
-/* ---------------------------------
-   TAB HOVER EFFECT
---------------------------------- */
+/* TAB HOVER */
 
 .fam-tab-btn:hover {
-    background: #392744;
-    color: #ffffff;
-    border-color: #a58ab5;
+    background: var(--tab-hover-background, #392744);
+    color: var(--tab-hover-text, #ffffff);
+    border-color: var(--tab-hover-border, #a58ab5);
 }
 
-/* ---------------------------------
-   ACTIVE TAB
---------------------------------- */
+/* ACTIVE TAB */
 
-.fam-tab-btn.active {
-    background: #392744;
-    color: #ffffff;
-    border-color: #a58ab5;
+#fam-tab-info:checked ~ .fam-tab-buttons label[for="fam-tab-info"],
+#fam-tab-personality:checked ~ .fam-tab-buttons label[for="fam-tab-personality"],
+#fam-tab-history:checked ~ .fam-tab-buttons label[for="fam-tab-history"],
+#fam-tab-relationships:checked ~ .fam-tab-buttons label[for="fam-tab-relationships"] {
+    background: var(--tab-active-background, #392744);
+    color: var(--tab-active-text, #ffffff);
+    border-color: var(--tab-active-border, #a58ab5);
 }
 
-/* ---------------------------------
-   TAB CONTENT
---------------------------------- */
+/* CONTENT AREA */
+
+.fam-tab-content-area {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* INDIVIDUAL TAB CONTENT */
 
 .fam-tab-content {
     display: none;
-    padding: 20px;
+    width: 100%;
+
+    height: var(--content-height, auto);
+    max-height: var(--content-max-height, none);
+    overflow-y: var(--content-overflow, auto);
+
+    padding: var(--content-padding, 20px);
     box-sizing: border-box;
 
-    color: #c5b5c9;
-    font-family: Georgia, serif;
-    font-size: 14px;
+    background: var(--content-background, transparent);
+    color: var(--content-color, #c5b5c9);
 
-    animation: tabFade 0.5s ease;
+    font-family: var(--content-font, Georgia, serif);
+    font-size: var(--content-size, 14px);
+    line-height: var(--content-line-height, 1.7);
+    letter-spacing: var(--content-spacing, 1px);
+
+    animation: tabFade var(--fade-speed, 0.5s) ease;
 }
 
-/* ---------------------------------
-   SHOW ACTIVE CONTENT
---------------------------------- */
+/* SHOW SELECTED TAB */
 
-.fam-tab-content.active {
+#fam-tab-info:checked ~ .fam-tab-content-area #fam-info,
+#fam-tab-personality:checked ~ .fam-tab-content-area #fam-personality,
+#fam-tab-history:checked ~ .fam-tab-content-area #fam-history,
+#fam-tab-relationships:checked ~ .fam-tab-content-area #fam-relationships {
     display: block;
 }
 
-/* ---------------------------------
-   TAB FADE ANIMATION
---------------------------------- */
+/* CONTENT FADE */
 
 @keyframes tabFade {
     from {
@@ -213,176 +230,232 @@
         transform: translateY(0);
     }
 }
+
+/* IMAGES INSIDE CONTENT */
+
+.fam-tab-content img {
+    max-width: 100%;
+    height: auto;
+    box-sizing: border-box;
+}
+
+/* SCROLLBAR */
+
+.fam-tab-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.fam-tab-content::-webkit-scrollbar-track {
+    background: var(--scrollbar-track, #17121d);
+}
+
+.fam-tab-content::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb, #777777);
+}
 </style>
 </head>
-<!-- =================================
-     FREE-TO-USE TEMPLATE CUSTOMIZATION
-     EDIT THE SETTINGS BELOW, YOU MAY REMOVE THIS!
-================================== -->
-
 <div class="fam-template" style="
---background-color: #09080b;
---background-image: url('IMAGE-URL');
 
---text-color: #c5b5c9;
---text-font: Georgia, serif;
+/* TEMPLATE DIMENSIONS */
+--template-width:680px;
+--template-height:520px;
+--border-thickness:5px;
 
---header-color: #c5b5c9;
---header-font: Georgia, serif;
+/* BACKGROUND */
+--background-color:#09080b;
+--background-image:url('YOUR-IMAGE-URL');
+--background-filter:grayscale(90%);
+--background-position:center center;
+--background-size:cover;
 
---tab-background: #17121d;
---tab-text: #c5b5c9;
---tab-hover-background: #392744;
+/* GENERAL TEXT */
+--text-color:#c5b5c9;
+--text-font:Georgia,serif;
+--text-size:14px;
+--text-spacing:1px;
+--text-line-height:1.7;
 
---border-color-1: #050505;
---border-color-2: #777777;
---border-color-3: #c0c0c0;">
-<!-- =====================================
-         TEMPLATE HEADER
-    ====================================== -->
+/* HEADER */
+--header-color:#c5b5c9;
+--header-font:Georgia,serif;
+--header-size:30px;
+--header-spacing:5px;
+--header-alignment:center;
+--header-padding:15px;
+--header-margin:20px;
+--header-border-size:1px;
+--header-border-color:#51415e;
+
+/* TAB ALIGNMENT AND SPACING */
+--tab-alignment:center;
+--tab-gap:8px;
+--tab-margin:15px;
+
+/* TAB APPEARANCE */
+--tab-background:#17121d;
+--tab-text:#c5b5c9;
+--tab-font:Georgia,serif;
+--tab-size:12px;
+--tab-spacing:2px;
+--tab-transform:uppercase;
+--tab-padding:10px 18px;
+--tab-border-size:1px;
+--tab-border:#51415e;
+
+/* TAB HOVER */
+--tab-hover-background:#392744;
+--tab-hover-text:#ffffff;
+--tab-hover-border:#a58ab5;
+--hover-speed:0.4s;
+
+/* ACTIVE TAB */
+--tab-active-background:#392744;
+--tab-active-text:#ffffff;
+--tab-active-border:#a58ab5;
+
+/* CONTENT */
+--content-height:auto;
+--content-max-height:none;
+--content-overflow:auto;
+--content-padding:20px;
+--content-background:transparent;
+--content-color:#c5b5c9;
+--content-font:Georgia,serif;
+--content-size:14px;
+--content-spacing:1px;
+--content-line-height:1.7;
+
+/* ANIMATION */
+--fade-speed:0.5s;
+
+/* SCROLLBAR */
+--scrollbar-track:#17121d;
+--scrollbar-thumb:#777777;
+
+/* MOVING BORDER COLORS */
+--border-color-1:#050505;
+--border-color-2:#777777;
+--border-color-3:#c0c0c0;
+--border-color-4:#46566d;
+--border-color-5:#171c26;
+--border-color-6:#a6b3c5;
+--border-speed:8s;
+
+">
+
+    <!-- HEADER -->
 
     <div class="fam-header">
         HOUSE OF THE LION
     </div>
 
-
-    <!-- =====================================
-         MULTIPLE TABS
-    ====================================== -->
+    <!-- CLICKABLE TABS -->
 
     <div class="fam-multi-tabs">
+
+        <!-- TAB INPUTS -->
+
+        <input type="radio" name="fam-tabs" id="fam-tab-info" class="fam-tab-input" checked>
+
+        <input type="radio" name="fam-tabs" id="fam-tab-personality" class="fam-tab-input">
+
+        <input type="radio" name="fam-tabs" id="fam-tab-history" class="fam-tab-input">
+
+        <input type="radio" name="fam-tabs" id="fam-tab-relationships" class="fam-tab-input">
 
 
         <!-- TAB BUTTONS -->
 
         <div class="fam-tab-buttons">
 
-            <button class="fam-tab-btn active"
-                onclick="openFamTab(event, 'fam-info')">
+            <label class="fam-tab-btn" for="fam-tab-info">
                 Information
-            </button>
+            </label>
 
-            <button class="fam-tab-btn"
-                onclick="openFamTab(event, 'fam-personality')">
+            <label class="fam-tab-btn" for="fam-tab-personality">
                 Personality
-            </button>
+            </label>
 
-            <button class="fam-tab-btn"
-                onclick="openFamTab(event, 'fam-history')">
+            <label class="fam-tab-btn" for="fam-tab-history">
                 History
-            </button>
+            </label>
 
-            <button class="fam-tab-btn"
-                onclick="openFamTab(event, 'fam-relationships')">
+            <label class="fam-tab-btn" for="fam-tab-relationships">
                 Relationships
-            </button>
+            </label>
 
         </div>
 
 
-        <!-- =================================
-             INFORMATION TAB
-        ================================== -->
+        <!-- TAB CONTENT -->
 
-        <div id="fam-info"
-             class="fam-tab-content active">
+        <div class="fam-tab-content-area">
 
-            <h2>INFORMATION</h2>
+            <!-- INFORMATION -->
 
-            <p>
-                Add your character's information here.
-            </p>
+            <div id="fam-info" class="fam-tab-content">
 
-            <p>
-                Name:
-                <br>
-                Age:
-                <br>
-                Gender:
-                <br>
-                Rank:
-                <br>
-                Occupation:
-            </p>
+                <h3>INFORMATION</h3>
 
-        </div>
+                <p>
+                    Add your character's basic information here.
+                </p>
 
+                <p>
+                    Name:
+                    <br>
+                    Age:
+                    <br>
+                    Gender:
+                    <br>
+                    Species:
+                    <br>
+                    Rank:
+                </p>
 
-        <!-- =================================
-             PERSONALITY TAB
-        ================================== -->
-
-        <div id="fam-personality"
-             class="fam-tab-content">
-
-            <h2>PERSONALITY</h2>
-
-            <p>
-                Add your character's personality description here.
-            </p>
-
-        </div>
+            </div>
 
 
-        <!-- =================================
-             HISTORY TAB
-        ================================== -->
+            <!-- PERSONALITY -->
 
-        <div id="fam-history"
-             class="fam-tab-content">
+            <div id="fam-personality" class="fam-tab-content">
 
-            <h2>HISTORY</h2>
+                <h3>PERSONALITY</h3>
 
-            <p>
-                Add your character's history here.
-            </p>
+                <p>
+                    Describe your character's personality here.
+                </p>
 
-        </div>
+            </div>
 
 
-        <!-- =================================
-             RELATIONSHIPS TAB
-        ================================== -->
+            <!-- HISTORY -->
 
-        <div id="fam-relationships"
-             class="fam-tab-content">
+            <div id="fam-history" class="fam-tab-content">
 
-            <h2>RELATIONSHIPS</h2>
+                <h3>HISTORY</h3>
 
-            <p>
-                Add your character's relationships here.
-            </p>
+                <p>
+                    Add your character's history and background here.
+                </p>
+
+            </div>
+
+
+            <!-- RELATIONSHIPS -->
+
+            <div id="fam-relationships" class="fam-tab-content">
+
+                <h3>RELATIONSHIPS</h3>
+
+                <p>
+                    Add family members, friends, enemies, and other relationships here.
+                </p>
+
+            </div>
 
         </div>
-
 
     </div>
 
 </div>
-
-
-<!-- =========================================
-     TAB JAVASCRIPT
-========================================= -->
-
-<script>
-function openFamTab(evt, tabName) {
-
-    var i;
-
-    var contents = document.getElementsByClassName("fam-tab-content");
-    var buttons = document.getElementsByClassName("fam-tab-btn");
-
-    for (i = 0; i < contents.length; i++) {
-        contents[i].classList.remove("active");
-    }
-
-    for (i = 0; i < buttons.length; i++) {
-        buttons[i].classList.remove("active");
-    }
-
-    document.getElementById(tabName).classList.add("active");
-
-    evt.currentTarget.classList.add("active");
-}
-</script>
