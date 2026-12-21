@@ -20,13 +20,12 @@
     isolation: isolate;
     box-sizing: border-box;
     border: 5px solid transparent;
-    background: #09080b;
     background-clip: padding-box;
     overflow: visible;
-
-    color: #c5b5c9;
-    font-family: Georgia, serif;
-    font-size: 14px;
+    background: var(--background-color, #09080b);
+    color: var(--text-color, #c5b5c9);
+    font-family: var(--text-font, Georgia, serif);
+    font-size: var(--text-size, 14px);
     letter-spacing: 1px;
     line-height: 1.7;
 }
@@ -104,15 +103,15 @@
     padding: 15px;
     margin-bottom: 20px;
 
-    font-family: Georgia, serif;
-    font-size: 30px;
-    color: #c5b5c9;
-    letter-spacing: 5px;
+    font-family: var(--header-font, Georgia, serif);
+    font-size: var(--header-size, 30px);
+    color: var(--header-color, #c5b5c9);
+    letter-spacing: var(--header-spacing, 5px);
+
     text-transform: uppercase;
-
-    border-bottom: 1px solid #51415e;
+    border-bottom: 1px solid var(--tab-border, #51415e);
 }
-
+    
 /* ---------------------------------
    MULTIPLE TABS CONTAINER
 --------------------------------- */
@@ -238,13 +237,24 @@
 --border-color-1: #050505;
 --border-color-2: #777777;
 --border-color-3: #c0c0c0;">
-<div class="fam-template">
+<!-- =====================================
+         TEMPLATE HEADER
+    ====================================== -->
+
+    <div class="fam-header">
+        HOUSE OF THE LION
+    </div>
+
+
+    <!-- =====================================
+         MULTIPLE TABS
+    ====================================== -->
+
     <div class="fam-multi-tabs">
 
-        <!-- =================================
-             TAB BUTTONS
-        ================================== -->
-        <div class="fam-header">HOUSE BLACKMANE</div>
+
+        <!-- TAB BUTTONS -->
+
         <div class="fam-tab-buttons">
 
             <button class="fam-tab-btn active"
@@ -271,64 +281,89 @@
 
 
         <!-- =================================
-             TAB CONTENT
+             INFORMATION TAB
         ================================== -->
 
-        <div id="fam-info" class="fam-tab-content active">
+        <div id="fam-info"
+             class="fam-tab-content active">
 
             <h2>INFORMATION</h2>
 
             <p>
-                Add your character's basic information here.
-                Name, age, titles, appearance, and other details.
+                Add your character's information here.
+            </p>
+
+            <p>
+                Name:
+                <br>
+                Age:
+                <br>
+                Gender:
+                <br>
+                Rank:
+                <br>
+                Occupation:
             </p>
 
         </div>
 
 
-        <div id="fam-personality" class="fam-tab-content">
+        <!-- =================================
+             PERSONALITY TAB
+        ================================== -->
+
+        <div id="fam-personality"
+             class="fam-tab-content">
 
             <h2>PERSONALITY</h2>
 
             <p>
-                Describe your character's personality,
-                temperament, strengths, and weaknesses.
+                Add your character's personality description here.
             </p>
 
         </div>
 
 
-        <div id="fam-history" class="fam-tab-content">
+        <!-- =================================
+             HISTORY TAB
+        ================================== -->
+
+        <div id="fam-history"
+             class="fam-tab-content">
 
             <h2>HISTORY</h2>
 
             <p>
-                Add your character's background,
-                family history, and important events.
+                Add your character's history here.
             </p>
 
         </div>
 
 
-        <div id="fam-relationships" class="fam-tab-content">
+        <!-- =================================
+             RELATIONSHIPS TAB
+        ================================== -->
+
+        <div id="fam-relationships"
+             class="fam-tab-content">
 
             <h2>RELATIONSHIPS</h2>
 
             <p>
-                Add family members, friends, enemies,
-                romantic interests, and allies.
+                Add your character's relationships here.
             </p>
 
         </div>
+
 
     </div>
 
 </div>
 
 
-<!-- =================================
+<!-- =========================================
      TAB JAVASCRIPT
-================================== -->
+========================================= -->
 
 <script>
 function openFamTab(evt, tabName) {
