@@ -102,6 +102,17 @@
     flex-wrap: wrap;
 }
 
+/* IMAGE INSIDE TAB CONTENT */
+
+.fam-tab-image {
+    display: block;
+    width: var(--tab-content-image-width, 100%);
+    height: var(--tab-content-image-height, 200px);
+    object-fit: var(--tab-content-image-fit, cover);
+    object-position: left;
+    margin: 0 auto 20px;
+}
+
 /* TAB BUTTONS */
 
 .fam-tab-btn {
