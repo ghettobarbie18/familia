@@ -20,7 +20,7 @@
     position: relative;
     isolation: isolate;
     box-sizing: border-box;
-    border: var(--border-thickness, 5px) solid;
+    border: var(--border-thickness, 5px) solid #1D1B38;
     background: var(--background-color, #09080b);
     background-clip: padding-box;
     overflow: visible;
@@ -59,7 +59,7 @@
 
     font-family: var(--header-font, Georgia, serif);
     font-size: var(--header-size, 30px);
-    color: var(--header-color, #c5b5c9);
+    color: var(--header-color, #F6BED6);
     letter-spacing: var(--header-spacing, 5px);
     text-transform: uppercase;
 
@@ -80,8 +80,8 @@
     background: linear-gradient(
         to right,
         transparent,
-        var(--header-border-color, #51415e) 20%,
-        var(--header-border-color, #51415e) 80%,
+        var(--header-border-color, #1D1B38) 20%,
+        var(--header-border-color, #E79CC2) 80%,
         transparent
     );
 }
@@ -253,7 +253,7 @@
 --text-line-height:1.7;
 
 /* HEADER */
---header-color:#c5b5c9;
+--header-color:#F6BED6;
 --header-font:Georgia,serif;
 --header-size:30px;
 --header-spacing:5px;
@@ -261,7 +261,8 @@
 --header-padding:15px;
 --header-margin:20px;
 --header-border-size:1px;
---header-border-color:#51415e;
+--header-border-color, #1D1B38) 20%,
+--header-border-color, #E79CC2) 80%,
 
 /* TAB ALIGNMENT AND SPACING */
 --tab-alignment:center;
