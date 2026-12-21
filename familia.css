@@ -4,8 +4,8 @@
    ========================================= */
 
 .fam-template {
-    width: var(--template-width, 680px);
-    height: var(--template-height, 520px);
+    width: var(--template-width, 700px);
+    height: var(--template-height, 590px);
     max-width: 100%;
     margin: 80px auto 30px;
     position: relative;
