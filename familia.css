@@ -11,7 +11,7 @@
     position: relative;
     isolation: isolate;
     box-sizing: border-box;
-    border: var(--border-thickness, 5px) solid transparent;
+    border: var(--border-thickness, 5px) solid;
     background: var(--background-color, #09080b);
     background-clip: padding-box;
     overflow: visible;
