@@ -1,52 +1,67 @@
-/* ---------------------------------
-   MAIN TEMPLATE
---------------------------------- */
+/* =========================================
+   FAM TEMPLATE
+   CSS-ONLY CLICKABLE TABS
+   ========================================= */
 
 .fam-template {
-    width: 680px;
-    height: 520px;
+    width: var(--template-width, 680px);
+    height: var(--template-height, 520px);
     max-width: 100%;
     margin: 80px auto 30px;
     position: relative;
     isolation: isolate;
     box-sizing: border-box;
-    border: 5px solid transparent;
+    border: var(--border-thickness, 5px) solid transparent;
+    background: var(--background-color, #09080b);
     background-clip: padding-box;
     overflow: visible;
-    background: var(--background-color, #09080b);
+
     color: var(--text-color, #c5b5c9);
     font-family: var(--text-font, Georgia, serif);
     font-size: var(--text-size, 14px);
-    letter-spacing: 1px;
-    line-height: 1.7;
+    letter-spacing: var(--text-spacing, 1px);
+    line-height: var(--text-line-height, 1.7);
 }
 
-/* ---------------------------------
-   MOVING GRADIENT BORDER
---------------------------------- */
-    
+/* BACKGROUND IMAGE */
+
+.fam-template::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: var(--background-image, none);
+    background-position: var(--background-position, center center);
+    background-size: var(--background-size, cover);
+    background-repeat: no-repeat;
+    background-attachment: var(--background-attachment, fixed);
+    filter: var(--background-filter, grayscale(90%));
+}
+
+/* ANIMATED GRADIENT BORDER */
+
 .fam-template::after {
     content: "";
     position: absolute;
     inset: -5px;
     z-index: -1;
-    padding: 5px;
+    pointer-events: none;
 
     background: linear-gradient(
         135deg,
-        #050505,
-        #777777,
-        #c0c0c0,
-        #46566d,
-        #171c26,
-        #a6b3c5,
-        #293747,
-        #090909
+        var(--border-color-1, #050505),
+        var(--border-color-2, #777777),
+        var(--border-color-3, #c0c0c0),
+        var(--border-color-4, #46566d),
+        var(--border-color-5, #171c26),
+        var(--border-color-6, #a6b3c5),
+        var(--border-color-1, #050505)
     );
 
     background-size: 400% 400%;
-    animation: fam-border 8s ease infinite;
-    pointer-events: none;
+    animation: fam-border var(--border-speed, 8s) ease infinite;
 }
 
 @keyframes fam-border {
@@ -63,49 +78,28 @@
     }
 }
 
-/* ---------------------------------
-   BACKGROUND IMAGE
---------------------------------- */
-
-.fam-template::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background-image: url("");
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-
-    filter: grayscale(90%);
-    pointer-events: none;
-}
-
-/* ---------------------------------
-   TEMPLATE HEADER
---------------------------------- */
+/* HEADER */
 
 .fam-header {
     width: 100%;
     box-sizing: border-box;
-    text-align: center;
-    padding: 15px;
-    margin-bottom: 20px;
+    text-align: var(--header-alignment, center);
+    padding: var(--header-padding, 15px);
+    margin-bottom: var(--header-margin, 20px);
 
     font-family: var(--header-font, Georgia, serif);
     font-size: var(--header-size, 30px);
     color: var(--header-color, #c5b5c9);
     letter-spacing: var(--header-spacing, 5px);
-
     text-transform: uppercase;
-    border-bottom: 1px solid var(--tab-border, #51415e);
+
+    border-bottom:
+        var(--header-border-size, 1px)
+        solid
+        var(--header-border-color, #51415e);
 }
-    
-/* ---------------------------------
-   MULTIPLE TABS CONTAINER
---------------------------------- */
+
+/* TAB WRAPPER */
 
 .fam-multi-tabs {
     width: 100%;
@@ -113,85 +107,108 @@
     box-sizing: border-box;
 }
 
-/* ---------------------------------
-   TAB BUTTON CONTAINER
---------------------------------- */
+/* HIDE RADIO INPUTS */
+
+.fam-tab-input {
+    display: none;
+}
+
+/* TAB BUTTON ALIGNMENT */
 
 .fam-tab-buttons {
     display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-bottom: 15px;
+    justify-content: var(--tab-alignment, center);
+    align-items: center;
+    gap: var(--tab-gap, 8px);
+    margin-bottom: var(--tab-margin, 15px);
     flex-wrap: wrap;
 }
 
-/* ---------------------------------
-   INDIVIDUAL TAB BUTTONS
---------------------------------- */
+/* TAB BUTTONS */
 
 .fam-tab-btn {
-    background: #17121d;
-    color: #c5b5c9;
-    border: 1px solid #51415e;
+    display: inline-block;
+    box-sizing: border-box;
 
-    padding: 10px 18px;
+    background: var(--tab-background, #17121d);
+    color: var(--tab-text, #c5b5c9);
 
-    font-family: Georgia, serif;
-    font-size: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    border:
+        var(--tab-border-size, 1px)
+        solid
+        var(--tab-border, #51415e);
+
+    padding: var(--tab-padding, 10px 18px);
+
+    font-family: var(--tab-font, Georgia, serif);
+    font-size: var(--tab-size, 12px);
+    letter-spacing: var(--tab-spacing, 2px);
+    text-transform: var(--tab-transform, uppercase);
 
     cursor: pointer;
-    transition: all 0.4s ease;
+    transition: all var(--hover-speed, 0.4s) ease;
 }
 
-/* ---------------------------------
-   TAB HOVER EFFECT
---------------------------------- */
+/* TAB HOVER */
 
 .fam-tab-btn:hover {
-    background: #392744;
-    color: #ffffff;
-    border-color: #a58ab5;
+    background: var(--tab-hover-background, #392744);
+    color: var(--tab-hover-text, #ffffff);
+    border-color: var(--tab-hover-border, #a58ab5);
 }
 
-/* ---------------------------------
-   ACTIVE TAB
---------------------------------- */
+/* ACTIVE TAB */
 
-.fam-tab-btn.active {
-    background: #392744;
-    color: #ffffff;
-    border-color: #a58ab5;
+#fam-tab-info:checked ~ .fam-tab-buttons label[for="fam-tab-info"],
+#fam-tab-personality:checked ~ .fam-tab-buttons label[for="fam-tab-personality"],
+#fam-tab-history:checked ~ .fam-tab-buttons label[for="fam-tab-history"],
+#fam-tab-relationships:checked ~ .fam-tab-buttons label[for="fam-tab-relationships"] {
+    background: var(--tab-active-background, #392744);
+    color: var(--tab-active-text, #ffffff);
+    border-color: var(--tab-active-border, #a58ab5);
 }
 
-/* ---------------------------------
-   TAB CONTENT
---------------------------------- */
+/* CONTENT AREA */
+
+.fam-tab-content-area {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* INDIVIDUAL TAB CONTENT */
 
 .fam-tab-content {
     display: none;
-    padding: 20px;
+    width: 100%;
+
+    height: var(--content-height, auto);
+    max-height: var(--content-max-height, none);
+    overflow-y: var(--content-overflow, auto);
+
+    padding: var(--content-padding, 20px);
     box-sizing: border-box;
 
-    color: #c5b5c9;
-    font-family: Georgia, serif;
-    font-size: 14px;
+    background: var(--content-background, transparent);
+    color: var(--content-color, #c5b5c9);
 
-    animation: tabFade 0.5s ease;
+    font-family: var(--content-font, Georgia, serif);
+    font-size: var(--content-size, 14px);
+    line-height: var(--content-line-height, 1.7);
+    letter-spacing: var(--content-spacing, 1px);
+
+    animation: tabFade var(--fade-speed, 0.5s) ease;
 }
 
-/* ---------------------------------
-   SHOW ACTIVE CONTENT
---------------------------------- */
+/* SHOW SELECTED TAB */
 
-.fam-tab-content.active {
+#fam-tab-info:checked ~ .fam-tab-content-area #fam-info,
+#fam-tab-personality:checked ~ .fam-tab-content-area #fam-personality,
+#fam-tab-history:checked ~ .fam-tab-content-area #fam-history,
+#fam-tab-relationships:checked ~ .fam-tab-content-area #fam-relationships {
     display: block;
 }
 
-/* ---------------------------------
-   TAB FADE ANIMATION
---------------------------------- */
+/* CONTENT FADE */
 
 @keyframes tabFade {
     from {
@@ -203,4 +220,26 @@
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* IMAGES INSIDE CONTENT */
+
+.fam-tab-content img {
+    max-width: 100%;
+    height: auto;
+    box-sizing: border-box;
+}
+
+/* SCROLLBAR */
+
+.fam-tab-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.fam-tab-content::-webkit-scrollbar-track {
+    background: var(--scrollbar-track, #17121d);
+}
+
+.fam-tab-content::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb, #777777);
 }
