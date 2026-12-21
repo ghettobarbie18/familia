@@ -71,8 +71,8 @@
     background: linear-gradient(
         to right,
         transparent,
-        var(--header-border-color, #1D1B38) 20%,
-        var(--header-border-color, #E79CC2) 80%,
+        var(--header-border-color, #E79CC2) var(--header-border-fade, 20%),
+        var(--header-border-color, #E79CC2) calc(100% - var(--header-border-fade, 20%)),
         transparent
     );
 }
