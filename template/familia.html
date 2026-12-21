@@ -80,8 +80,8 @@
     background: linear-gradient(
         to right,
         transparent,
-        var(--header-border-color, #1D1B38) 20%,
-        var(--header-border-color, #E79CC2) 80%,
+        var(--header-border-color, #E79CC2) var(--header-border-fade, 20%),
+        var(--header-border-color, #E79CC2) calc(100% - var(--header-border-fade, 20%)),
         transparent
     );
 }
@@ -260,9 +260,12 @@
 --header-alignment:center;
 --header-padding:15px;
 --header-margin:20px;
---header-border-size:1px;
---header-border-color, #1D1B38) 20%,
---header-border-color, #E79CC2) 80%,
+
+/* HEADER BOTTOM BORDER */
+--header-border-color:#E79CC2;
+--header-border-thickness:2px;
+--header-border-fade:20%;
+--header-border-width:100%;
 
 /* TAB ALIGNMENT AND SPACING */
 --tab-alignment:center;
@@ -351,7 +354,7 @@
             </label>
 
             <label class="fam-tab-btn" for="fam-tab-designs">
-                Available Designs
+                Designs
             </label>
 
             <label class="fam-tab-btn" for="fam-tab-code">
