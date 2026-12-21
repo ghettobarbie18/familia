@@ -11,7 +11,7 @@
     position: relative;
     isolation: isolate;
     box-sizing: border-box;
-    border: var(--border-thickness, 5px) solid;
+    border: var(--border-thickness, 5px) solid #1D1B38;
     background: var(--background-color, #09080b);
     background-clip: padding-box;
     overflow: visible;
@@ -71,8 +71,8 @@
     background: linear-gradient(
         to right,
         transparent,
-        var(--header-border-color, #51415e) 20%,
-        var(--header-border-color, #51415e) 80%,
+        var(--header-border-color, #1D1B38) 20%,
+        var(--header-border-color, #E79CC2) 80%,
         transparent
     );
 }
