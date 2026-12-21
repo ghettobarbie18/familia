@@ -50,7 +50,7 @@
 
     font-family: var(--header-font, Georgia, serif);
     font-size: var(--header-size, 30px);
-    color: var(--header-color, #c5b5c9);
+    color: var(--header-color, #F6BED6);
     letter-spacing: var(--header-spacing, 5px);
     text-transform: uppercase;
 
