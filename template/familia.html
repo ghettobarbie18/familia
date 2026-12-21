@@ -49,44 +49,6 @@
     filter: var(--background-filter, grayscale(90%));
 }
 
-/* ANIMATED GRADIENT BORDER */
-
-.fam-template::after {
-    content: "";
-    position: absolute;
-    inset: -5px;
-    z-index: -1;
-    pointer-events: none;
-
-    background: linear-gradient(
-        135deg,
-        var(--border-color-1, #050505),
-        var(--border-color-2, #777777),
-        var(--border-color-3, #c0c0c0),
-        var(--border-color-4, #46566d),
-        var(--border-color-5, #171c26),
-        var(--border-color-6, #a6b3c5),
-        var(--border-color-1, #050505)
-    );
-
-    background-size: 400% 400%;
-    animation: fam-border var(--border-speed, 8s) ease infinite;
-}
-
-@keyframes fam-border {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
 /* HEADER */
 
 .fam-header {
@@ -331,16 +293,6 @@
 /* SCROLLBAR */
 --scrollbar-track:#17121d;
 --scrollbar-thumb:#777777;
-
-/* MOVING BORDER COLORS */
---border-color-1:#050505;
---border-color-2:#777777;
---border-color-3:#c0c0c0;
---border-color-4:#46566d;
---border-color-5:#171c26;
---border-color-6:#a6b3c5;
---border-speed:8s;
-
 ">
 
     <!-- HEADER -->
@@ -357,11 +309,13 @@
 
         <input type="radio" name="fam-tabs" id="fam-tab-info" class="fam-tab-input" checked>
 
-        <input type="radio" name="fam-tabs" id="fam-tab-personality" class="fam-tab-input">
-
         <input type="radio" name="fam-tabs" id="fam-tab-history" class="fam-tab-input">
 
-        <input type="radio" name="fam-tabs" id="fam-tab-relationships" class="fam-tab-input">
+        <input type="radio" name="fam-tabs" id="fam-tab-roles" class="fam-tab-input">
+
+        <input type="radio" name="fam-tabs" id="fam-tab-designs" class="fam-tab-input">
+
+        <input type="radio" name="fam-tabs" id="fam-tab-code" class="fam-tab-input">
 
 
         <!-- TAB BUTTONS -->
@@ -369,19 +323,23 @@
         <div class="fam-tab-buttons">
 
             <label class="fam-tab-btn" for="fam-tab-info">
-                Information
-            </label>
-
-            <label class="fam-tab-btn" for="fam-tab-personality">
-                Personality
+                General
             </label>
 
             <label class="fam-tab-btn" for="fam-tab-history">
                 History
             </label>
 
-            <label class="fam-tab-btn" for="fam-tab-relationships">
-                Relationships
+            <label class="fam-tab-btn" for="fam-tab-roles">
+                Roles
+            </label>
+
+            <label class="fam-tab-btn" for="fam-tab-designs">
+                Designs
+            </label>
+
+            <label class="fam-tab-btn" for="fam-tab-code">
+                Code
             </label>
 
         </div>
@@ -395,36 +353,7 @@
 
             <div id="fam-info" class="fam-tab-content">
 
-                <h3>INFORMATION</h3>
-
-                <p>
-                    Add your character's basic information here.
-                </p>
-
-                <p>
-                    Name:
-                    <br>
-                    Age:
-                    <br>
-                    Gender:
-                    <br>
-                    Species:
-                    <br>
-                    Rank:
-                </p>
-
-            </div>
-
-
-            <!-- PERSONALITY -->
-
-            <div id="fam-personality" class="fam-tab-content">
-
-                <h3>PERSONALITY</h3>
-
-                <p>
-                    Describe your character's personality here.
-                </p>
+                <h3>GENERAL</h3>
 
             </div>
 
@@ -435,22 +364,31 @@
 
                 <h3>HISTORY</h3>
 
-                <p>
-                    Add your character's history and background here.
-                </p>
+            </div>
+
+
+            <!-- ROLES -->
+
+            <div id="fam-roles" class="fam-tab-content">
+
+                <h3>ROLES</h3>
 
             </div>
 
 
-            <!-- RELATIONSHIPS -->
+            <!-- DESIGNS -->
 
-            <div id="fam-relationships" class="fam-tab-content">
+            <div id="fam-designs" class="fam-tab-content">
 
-                <h3>RELATIONSHIPS</h3>
+                <h3>DESIGNS</h3>
 
-                <p>
-                    Add family members, friends, enemies, and other relationships here.
-                </p>
+            </div>
+
+            <!-- CODE -->
+
+            <div id="fam-code" class="fam-tab-content">
+
+                <h3>CODE</h3>
 
             </div>
 
