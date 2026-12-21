@@ -1,0 +1,62 @@
+.fam-template {
+    width: 680px;
+    height: 520px;
+    margin: 80px auto 30px;
+    position: relative;
+    isolation: isolate;
+    border: 5px solid transparent;
+    box-sizing: border-box;
+    overflow: visible;
+    background: #09080b;
+    background-clip: padding-box;
+}
+
+/* THICK MOVING GRADIENT BORDER */
+.fam-template::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    z-index: -1;
+    padding: 5px;
+    background: linear-gradient(
+    135deg,
+    #050505,
+    #777777,
+    #c0c0c0,
+    #46566d,
+    #171c26,
+    #a6b3c5,
+    #293747,
+    #090909
+);
+background-size: 400% 400%;
+animation: hell-border 8s ease infinite;
+    pointer-events: none;
+}
+
+@keyframes fam-border {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* SCROLLING BACKGROUND */
+.fam-template::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url("");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    filter: grayscale(90%);
+    pointer-events: none;
+}
