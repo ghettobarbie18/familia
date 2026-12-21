@@ -40,44 +40,6 @@
     filter: var(--background-filter, grayscale(90%));
 }
 
-/* ANIMATED GRADIENT BORDER */
-
-.fam-template::after {
-    content: "";
-    position: absolute;
-    inset: -5px;
-    z-index: -1;
-    pointer-events: none;
-
-    background: linear-gradient(
-        135deg,
-        var(--border-color-1, #050505),
-        var(--border-color-2, #777777),
-        var(--border-color-3, #c0c0c0),
-        var(--border-color-4, #46566d),
-        var(--border-color-5, #171c26),
-        var(--border-color-6, #a6b3c5),
-        var(--border-color-1, #050505)
-    );
-
-    background-size: 400% 400%;
-    animation: fam-border var(--border-speed, 8s) ease infinite;
-}
-
-@keyframes fam-border {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
 /* HEADER */
 
 .fam-header {
