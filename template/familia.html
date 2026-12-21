@@ -44,7 +44,20 @@
     --text-spacing: 1px;
     --text-line-height: 1.7;
 
+   /* ---------------------------------
+      TEMPLATE HEADER SETTINGS
+   --------------------------------- */
 
+   --header-text: "YOUR TITLE";
+   --header-font: Georgia, serif;
+   --header-size: 30px;
+   --header-color: #c5b5c9;
+   --header-spacing: 5px;
+   --header-alignment: center;
+   --header-border-color: #51415e;
+   --header-padding: 15px;
+
+   
     /* ---------------------------------
        TAB SETTINGS
     --------------------------------- */
@@ -205,6 +218,25 @@
     box-sizing: border-box;
 }
 
+/* ---------------------------------
+   TEMPLATE HEADER
+--------------------------------- */
+
+.fam-header {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: var(--header-alignment);
+    padding: var(--header-padding);
+    margin-bottom: 20px;
+
+    font-family: var(--header-font);
+    font-size: var(--header-size);
+    color: var(--header-color);
+    letter-spacing: var(--header-spacing);
+    text-transform: uppercase;
+
+    border-bottom: 1px solid var(--header-border-color);
+}
 
 /* ---------------------------------
    TAB BUTTON CONTAINER
@@ -316,7 +348,7 @@
         <!-- =================================
              TAB BUTTONS
         ================================== -->
-
+        <div class="fam-header">HOUSE BLACKMANE</div>
         <div class="fam-tab-buttons">
 
             <button class="fam-tab-btn active"
