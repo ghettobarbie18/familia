@@ -111,6 +111,17 @@
     flex-wrap: wrap;
 }
 
+/* IMAGE INSIDE TAB CONTENT */
+
+.fam-tab-image {
+    display: block;
+    width: var(--tab-content-image-width, 100%);
+    height: var(--tab-content-image-height, 200px);
+    object-fit: var(--tab-content-image-fit, cover);
+    object-position: left;
+    margin: 0 auto 20px;
+}
+
 /* TAB BUTTONS */
 
 .fam-tab-btn {
@@ -233,7 +244,10 @@
 </style>
 </head>
 <div class="fam-template" style="
-
+--tab-content-image-width:100%;
+--tab-content-image-height:200px;
+--tab-content-image-fit:cover;
+    
 /* TEMPLATE DIMENSIONS */
 --template-width:700px;
 --template-height:590px;
@@ -371,6 +385,7 @@
             <!-- INFORMATION -->
 
             <div id="fam-info" class="fam-tab-content">
+                <img class="fam-tab-image" src="INFORMATION-IMAGE-URL" alt="Information">
 
                 <h3>GENERAL</h3>
 
@@ -380,6 +395,7 @@
             <!-- HISTORY -->
 
             <div id="fam-history" class="fam-tab-content">
+                <img class="fam-tab-image" src="INFORMATION-IMAGE-URL" alt="Information">
 
                 <h3>HISTORY</h3>
 
@@ -389,6 +405,7 @@
             <!-- ROLES -->
 
             <div id="fam-roles" class="fam-tab-content">
+                <img class="fam-tab-image" src="INFORMATION-IMAGE-URL" alt="Information">
 
                 <h3>ROLES</h3>
 
@@ -398,6 +415,7 @@
             <!-- DESIGNS -->
 
             <div id="fam-designs" class="fam-tab-content">
+                <img class="fam-tab-image" src="INFORMATION-IMAGE-URL" alt="Information">
 
                 <h3>DESIGNS</h3>
 
@@ -406,6 +424,7 @@
             <!-- CODE -->
 
             <div id="fam-code" class="fam-tab-content">
+                <img class="fam-tab-image" src="INFORMATION-IMAGE-URL" alt="Information">
 
                 <h3>CODE</h3>
 
