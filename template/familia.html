@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+    
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Familia Template</title>
+  
+<style>
+.fam-template {
+    width: 680px;
+    height: 520px;
+    margin: 80px auto 30px;
+    position: relative;
+    isolation: isolate;
+    border: 5px solid transparent;
+    box-sizing: border-box;
+    overflow: visible;
+    background: #09080b;
+    background-clip: padding-box;
+}
+
+/* THICK MOVING GRADIENT BORDER */
+.fam-template::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    z-index: -1;
+    padding: 5px;
+    background: linear-gradient(
+    135deg,
+    #050505,
+    #777777,
+    #c0c0c0,
+    #46566d,
+    #171c26,
+    #a6b3c5,
+    #293747,
+    #090909
+);
+background-size: 400% 400%;
+animation: hell-border 8s ease infinite;
+    pointer-events: none;
+}
+
+@keyframes fam-border {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* SCROLLING BACKGROUND */
+.fam-template::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url("");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    filter: grayscale(90%);
+    pointer-events: none;
+}
+
+.fam-multi-tabs {
+    width: 100%;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* TAB BUTTON CONTAINER */
+.fam-tab-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+/* INDIVIDUAL TABS */
+.fam-tab-btn {
+    background: #17121d;
+    color: #c5b5c9;
+    border: 1px solid #51415e;
+    padding: 10px 18px;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+/* HOVER EFFECT */
+.fam-tab-btn:hover {
+    background: #392744;
+    color: #ffffff;
+    border-color: #a58ab5;
+}
+
+/* ACTIVE TAB */
+.fam-tab-btn.active {
+    background: #392744;
+    color: #ffffff;
+    border-color: #a58ab5;
+}
+
+/* TAB CONTENT */
+.fam-tab-content {
+    display: none;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #c5b5c9;
+    animation: tabFade 0.5s ease;
+}
+
+/* SHOW ACTIVE CONTENT */
+.fam-tab-content.active {
+    display: block;
+}
+
+/* FADE EFFECT */
+@keyframes tabFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+<div class="multi-tabs">
+    <!-- TAB BUTTONS -->
+    <div class="tab-buttons">
+        <button class="tab-btn active" onclick="openTab(event, 'biography')">Biography</button>
+        <button class="tab-btn" onclick="openTab(event, 'personality')">Personality</button>
+        <button class="tab-btn" onclick="openTab(event, 'history')">History</button>
+        <button class="tab-btn" onclick="openTab(event, 'relationships')">Relationships</button>
+    </div>
+    <!-- TAB CONTENT -->
+    <div id="biography" class="tab-content active">
+        Your biography goes here.
+    </div>
+    <div id="personality" class="tab-content">
+        Your personality information goes here.
+    </div>
+    <div id="history" class="tab-content">
+        Your character's history goes here.
+    </div>
+    <div id="relationships" class="tab-content">
+        Your relationships go here.
+    </div>
+</div>
