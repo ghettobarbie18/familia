@@ -11,13 +11,12 @@
     isolation: isolate;
     box-sizing: border-box;
     border: 5px solid transparent;
-    background: #09080b;
     background-clip: padding-box;
     overflow: visible;
-
-    color: #c5b5c9;
-    font-family: Georgia, serif;
-    font-size: 14px;
+    background: var(--background-color, #09080b);
+    color: var(--text-color, #c5b5c9);
+    font-family: var(--text-font, Georgia, serif);
+    font-size: var(--text-size, 14px);
     letter-spacing: 1px;
     line-height: 1.7;
 }
@@ -95,15 +94,15 @@
     padding: 15px;
     margin-bottom: 20px;
 
-    font-family: Georgia, serif;
-    font-size: 30px;
-    color: #c5b5c9;
-    letter-spacing: 5px;
+    font-family: var(--header-font, Georgia, serif);
+    font-size: var(--header-size, 30px);
+    color: var(--header-color, #c5b5c9);
+    letter-spacing: var(--header-spacing, 5px);
+
     text-transform: uppercase;
-
-    border-bottom: 1px solid #51415e;
+    border-bottom: 1px solid var(--tab-border, #51415e);
 }
-
+    
 /* ---------------------------------
    MULTIPLE TABS CONTAINER
 --------------------------------- */
